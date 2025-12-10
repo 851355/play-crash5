@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLAY CRASH SIGNALS</title>
+    
+    <style>
+        /* Variáveis e Configurações Globais */
+        :root {
+            /* Cores da Grade */
+            --color-red: #ff004f;
+            --color-blue: #1a007b;
+            --color-purple: #6a00ff;
+            
+            /* Layout */
+            --color-dark-blue: #0a0a1a;
+            --color-text-light: #f0f0f0;
+            --color-text-mid: #aaa;
+            --color-online: #00a83e;
+            --color-log-entry: #36a5ff; 
+            
+            /* Botões */
+            --color-btn-register-start: #ff8c00; 
+            --color-btn-register-end: #ff004f; 
+            --color-btn-vip: #00d3a5; 
+
+            /* Medidas */
+            --max-width-site: 800px;
+        }
+
+        /* Estilos Base */
+        body {
+            background-color: var(--color-dark-blue);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            padding: 20px 10px;
+            color: var(--color-text-light);
+            box-sizing: border-box;
+        }
+        
+        /* Container Principal do Conteúdo */
+        .main-container {
+            width: 100%;
+            max-width: var(--max-width-site);
+            margin: 0 auto; 
+        }
+        
+        /* Títulos e Blocos que precisam de alinhamento de texto (como o log e o aviso) */
+        .site-title, .access-notice, .disclaimer {
+            text-align: center;
+        }
+
+        /* Título */
+        .site-title {
+            font-size: 2.2em;
+            font-weight: 900;
+            margin-bottom: 10px; 
+            letter-spacing: 1px;
+        }
+
+        /* Aviso de Acesso (Persuasivo) */
+        .access-notice {
+            color: var(--color-text-light);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            text-align: center; 
+            border-left: 3px solid #ffc107;
+            padding-left: 10px;
+        }
+
+        /* Status Online */
+        .online-status {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+            justify-content: center;
+        }
+        .online-dot {
+            height: 10px;
+            width: 10px;
+            background-color: var(--color-online);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 8px var(--color-online);
+        }
+
+        /* Botões de Ação (Flexbox padrão para manter na linha) */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            flex-grow: 1;
+            padding: 12px 10px;
+            border: none;
+            border-radius: 30px; 
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            text-transform: uppercase;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 45%; 
+        }
+        .btn span {
+            margin-left: 8px; 
+        }
+        
+        /* Botão REGISTAR-SE AGORA (Gradiente de Fogo) */
+        .btn-register {
+            background: linear-gradient(90deg, #ff8c00 0%, #ff004f 100%); 
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.6); 
+        }
+
+        /* Botão GRUPO VIP (Brilho Ciano) */
+        .btn-whatsapp {
+            background: linear-gradient(90deg, #00ced1 0%, #00a5a8 100%); 
+            box-shadow: 0 0 15px rgba(0, 211, 165, 0.6); 
+        }
+        
+        /* Secção de Informações (Contador e Aviso) */
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            padding: 10px 0;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+        }
+
+        /* Próximo Sinal */
+        .next-signal {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--color-text-mid);
+            display: flex;
+            align-items: center;
+        }
+        .next-signal span {
+            color: var(--color-red);
+            margin-left: 5px;
+        }
+
+        /* Aviso de Sinais Automáticos */
+        .auto-signal-msg {
+            font-size: 0.9em;
+            color: #ffc107; 
+            padding: 5px 10px;
+            background-color: #1c1c1c;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Grade de Sinais (24 Blocos) */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr); 
+            gap: 4px; 
+            margin-bottom: 20px;
+            background-color: #1c1c1c; 
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        /* Borda curva nos blocos de sinal */
+        .grid-item {
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6px 3px; 
+            font-size: 0.8em; 
+            font-weight: bold;
+            border-radius: 4px; 
+            aspect-ratio: 1.8 / 1; 
+        }
+
+        /* Cores dos Blocos */
+        .red { background-color: var(--color-red); }
+        .blue { background-color: var(--color-blue); }
+        .purple { background-color: var(--color-purple); }
+
+        /* Log de Entradas */
+        #entry-log {
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #1c1c1c;
+            border-left: 5px solid var(--color-log-entry);
+            margin-bottom: 20px;
+            min-height: 20px;
+            font-size: 0.9em;
+            color: var(--color-text-mid);
+            text-align: center; 
+        }
+        .log-message {
+            color: var(--color-text-light);
+            font-weight: bold;
+        }
+        
+        /* Aviso de Responsabilidade */
+        .disclaimer {
+            text-align: center;
+            color: var(--color-red); 
+            font-size: 0.85em;
+            margin-top: 20px;
+        }
+
+        /* Ícones Unicode */
+        .icon-next::before { content: '⌛'; margin-right: 5px; }
+        .icon-auto::before { content: '🔔'; margin-right: 5px; }
+        
+        /* Bolha de Aviso */
+        #warning-bubble {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden; 
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        #warning-bubble.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .bubble-content {
+            background-color: #1c1c1c;
+            color: white;
+            padding: 20px; 
+            border-radius: 15px;
+            max-width: 90%;
+            width: 300px; 
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 0, 79, 0.4);
+            border: 2px solid var(--color-red);
+        }
+
+        /* Responsividade para manter a centralização */
+        @media (max-width: 600px) {
+            .site-title { font-size: 1.8em; }
+            .info-section { flex-direction: column; align-items: center; gap: 15px; }
+            .auto-signal-msg { width: 100%; justify-content: center; }
+            .grid-container { grid-template-columns: repeat(4, 1fr); }
+            .access-notice { padding: 10px; } 
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="warning-bubble">
+        <div class="bubble-content">
+            <p>Caros pilotos, para garantir o funcionamento correto do nosso sistema de sinais, é necessário criar uma conta na plataforma recomendada através do botão abaixo.</p>
+            <a href="https://www.megagamelive.com/affiliates/?btag=2115347" target="_blank" class="btn btn-register">
+                Criar Conta Agora
+            </a>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        
+        <h1 class="site-title">PLAY CRASH SIGNALS</h1>
+
+        <p class="access-notice">
+            Caros pilotos, para garantir o funcionamento correto do nosso sistema de sinais, é necessário criar uma conta na plataforma recomendada através do botão abaixo.
+        </p>
+
+        <div class="online-status">
+            <span class="online-dot"></span> <span id="onlineCount">467</span> pessoas online
+        </div>
+
+        <div class="action-buttons">
+            <a href="https://www.megagamelive.com/affiliates/?btag=2115347" target="_blank" class="btn btn-register">
+                🔥 <span>Criar Conta</span>
+            </a>
+            <a href="https://whatsapp.com/channel/0029Vb2Za3D9MF8zPesAnW1Q" target="_blank" class="btn btn-whatsapp">
+                💬 <span>Grupo VIP</span>
+            </a>
+        </div>
+
+        <p style="text-align: center; color: var(--color-text-mid); font-size: 0.9em; margin-bottom: 10px;">
+            Sinais atualizados em tempo real
+        </p>
+
+        <div class="info-section">
+            <div class="next-signal icon-next">
+                Próximo sinal em <span id="nextSignalTime">60s</span>
+            </div>
+            <div class="auto-signal-msg icon-auto">
+                Novos sinais automáticos a cada minuto
+            </div>
+        </div>
+
+        <h2 style="font-size: 1.2em; font-weight: bold; color: var(--color-text-light); margin-bottom: 15px; text-align: center;">
+            Entradas Confirmadas
+        </h2>
+
+        <div class="grid-container" id="gridContainer">
+            <div class="grid-item red">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item purple">10:30:00</div>
+            <div class="grid-item red">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item purple">10:30:00</div>
+            <div class="grid-item red">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+
+            <div class="grid-item purple">10:30:00</div>
+            <div class="grid-item red">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item purple">10:30:00</div>
+            <div class="grid-item red">10:30:00</div>
+
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item blue">10:30:00</div>
+            <div class="grid-item red">10:30:00</div>
+            <div class="grid-item red">10:30:00</div>
+            <div class="grid-item purple">10:30:00</div>
+            <div class="grid-item red">10:30:00</div>
+        </div>
+        
+        <div id="entry-log">
+            Aguardando novas entradas...
+        </div>
+
+        <p class="disclaimer">
+            Jogue com responsabilidade. Apenas para maiores de 18 anos.
+        </p>
+
+    </div>
+
+    <script>
+        // --- Constantes e Variáveis ---
+        const ONE_SECOND = 1000;
+        const ONE_MINUTE = 60000;
+        const BUBBLE_SHOW_DURATION = 4000;
+        const BUBBLE_CYCLE_INTERVAL = 30000;
+        const NEXT_SIGNAL_CYCLE = 60;
+        const TOTAL_BLOCKS = 24;
+        
+        // Log de Entrada
+        const ENTRY_LOG_INTERVAL = 5000; 
+        const entryLogElement = document.getElementById('entry-log');
+        
+        // Elemento do Contador Online
+        const onlineCountElement = document.getElementById('onlineCount');
+        const MIN_ONLINE = 400; // Mínimo de usuários
+        const MAX_ONLINE = 700; // Máximo de usuários
+        const ONLINE_UPDATE_INTERVAL = 5000; // Atualiza a cada 5 segundos
+        
+        // Lista de Nomes (Para o Log)
+        const firstNames = ['João', 'Maria', 'Pedro', 'Ana', 'Lucas', 'Laura', 'Gabriel', 'Sofia', 'Matheus', 'Julia', 'Rafael', 'Alice', 'Davi', 'Isabela', 'Guilherme', 'Mariana', 'Bruno', 'Manuela', 'Felipe', 'Giovanna', 'Carlos', 'Beatriz', 'Ricardo', 'Leticia', 'Alexandre', 'Emanuel', 'Fernando', 'Helena', 'Vinicius', 'Larissa', 'Diego', 'Camila', 'André', 'Victória', 'Renato', 'Luana', 'Leonardo', 'Thais', 'Eduardo', 'Bianca', 'Marcelo', 'Valentina', 'Gustavo', 'Clara', 'Rodolfo', 'Patrícia', 'Sérgio', 'Adriana', 'Paulo', 'Mônica'];
+        const lastNames = ['Silva', 'Santos', 'Oliveira', 'Souza', 'Pereira', 'Almeida', 'Carvalho', 'Rocha', 'Ferreira', 'Gomes', 'Martins', 'Lima', 'Costa', 'Ribeiro', 'Rodrigues', 'Moura', 'Azevedo', 'Freitas', 'Barbosa', 'Dias', 'Nunes', 'Castro', 'Abreu', 'Tavares', 'Pinto', 'Ramos', 'Teixeira', 'Vieira', 'Melo', 'Assis', 'Duarte', 'Machado', 'Mendes', 'Nascimento', 'Prado', 'Quintana', 'Sousa', 'Torres', 'Vargas', 'Xavier'];
+        
+        let uniqueTimes = [];
+        let countdown = NEXT_SIGNAL_CYCLE; 
+        
+        // --- Funções Auxiliares ---
+        function pad(number) {
+            return String(number).padStart(2, '0');
+        }
+        
+        function getRandomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+        
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // --- Lógica do Contador Online ---
+        function updateOnlineCount() {
+            if (onlineCountElement) {
+                // Gera um novo número aleatório dentro do intervalo e atualiza
+                onlineCountElement.textContent = getRandomInt(MIN_ONLINE, MAX_ONLINE);
+            }
+        }
+
+        // --- Lógica de Sinais (Atualiza a cada minuto) ---
+        
+        function generateUniqueTimes() {
+            uniqueTimes = []; 
+            const currentHour = new Date().getHours();
+            
+            for (let i = 0; i < TOTAL_BLOCKS; i++) {
+                const m = Math.floor(Math.random() * 60);
+                const s = Math.floor(Math.random() * 60);
+                
+                uniqueTimes.push(`${pad(currentHour)}:${pad(m)}:${pad(s)}`);
+            }
+        }
+
+        function updateSignalsDisplay() {
+            if (uniqueTimes.length === 0) {
+                 generateUniqueTimes();
+            }
+            
+            const items = document.querySelectorAll('.grid-item');
+            
+            items.forEach((item, index) => {
+                item.textContent = uniqueTimes[index];
+            });
+        }
+        
+        // --- Lógica do Contador de Tempo e Mensagens ---
+        
+        function updateCountdown() {
+            const countdownElement = document.getElementById('nextSignalTime');
+            if (countdownElement) {
+                countdownElement.textContent = `${countdown}s`;
+            }
+            
+            if (countdown <= 0) {
+                countdown = NEXT_SIGNAL_CYCLE; 
+            } else {
+                countdown--;
+            }
+        }
+
+        function generateRandomLogEntry() {
+            const firstName = getRandomItem(firstNames);
+            const lastName = getRandomItem(lastNames);
+            
+            const message = `<span class="log-message">${firstName} ${lastName}</span> entrou na sala de sinais`;
+            entryLogElement.innerHTML = message;
+        }
+
+        // --- Inicialização e Loops ---
+        
+        generateUniqueTimes();
+        updateSignalsDisplay();
+        updateCountdown();
+        generateRandomLogEntry();
+        updateOnlineCount(); // Primeira chamada para iniciar o contador
+
+        // Loop principal para o contador de tempo
+        setInterval(updateCountdown, ONE_SECOND);
+        
+        // Loop para geração de novos sinais (a cada minuto)
+        setInterval(() => {
+            generateUniqueTimes();
+            updateSignalsDisplay();
+        }, ONE_MINUTE); 
+        
+        // Loop para o log de entradas
+        setInterval(generateRandomLogEntry, ENTRY_LOG_INTERVAL);
+        
+        // Loop para o contador online (A CADA 5 SEGUNDOS)
+        setInterval(updateOnlineCount, ONLINE_UPDATE_INTERVAL);
+
+
+        // Lógica da Bolha
+        const bubble = document.getElementById('warning-bubble');
+
+        function showBubble() {
+            bubble.classList.add('visible');
+        }
+
+        function hideBubble() {
+            bubble.classList.remove('visible');
+        }
+
+        function bubbleCycle() {
+            showBubble();
+            setTimeout(hideBubble, BUBBLE_SHOW_DURATION); 
+        }
+
+        bubbleCycle(); 
+        setInterval(bubbleCycle, BUBBLE_CYCLE_INTERVAL);
+    </script>
+</body>
+</html>
